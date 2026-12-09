@@ -743,7 +743,7 @@
           <span class="stat-val gold">02 Complete</span>
         </div>
         <div class="stat-row">
-          <span class="stat-key">In Development</span>
+          <span class="stat-key">Now Pre-Ordering</span>
           <span class="stat-val magenta">Ex Materia</span>
         </div>
         <div class="stat-row">
@@ -820,18 +820,23 @@
       </div>
     </div>
 
-    <!-- Book 3 - Coming Soon -->
+    <!-- Book 3 - Pre-Order -->
     <div class="book-card reveal">
       <div class="book-cover">
-        <div class="ribbon">Coming Soon</div>
-        <img src="images/cover-ex-materia.png" alt="Ex Materia cover" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="ribbon">Pre-Order</div>
+        <a href="#contact" title="Pre-order Ex Materia — $45" style="display:block;position:relative;cursor:pointer;height:100%;" onmouseover="this.querySelector('.buy-label').style.opacity=1" onmouseout="this.querySelector('.buy-label').style.opacity=0">
+          <img src="images/cover-ex-materia.png" alt="Ex Materia cover" style="width:100%;height:100%;object-fit:cover;display:block;">
+          <div class="buy-label" style="position:absolute;top:50%;left:8px;right:8px;transform:translateY(-50%);background:var(--cyan-dark);color:white;font-family:'Bangers',cursive;font-size:1.2rem;letter-spacing:0.1em;text-align:center;padding:0.6rem;opacity:0;transition:opacity 0.2s;pointer-events:none;">PRE-ORDER — $45 ↓</div>
+        </a>
       </div>
       <div class="book-info">
-        <p class="book-series">// Separate Universe · In Development</p>
+        <p class="book-series">// Separate Universe · Pre-Orders Open</p>
         <h3 class="book-title">Ex Materia</h3>
-        <p class="book-desc">A brand new narrative art book set in its own distinct universe — separate from the Abyssal Heavens. Follow along on Instagram for behind-the-scenes art, updates, and first looks.</p>
+        <p style="font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:0.05em;color:var(--cyan-dark);margin:0.25rem 0 0.5rem;">$45 <span style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:0.05em;color:#666;">· PRE-ORDER</span></p>
+        <p class="book-desc">A brand new narrative art book set in its own distinct universe — separate from the Abyssal Heavens. The first print run is limited to 100–150 copies, depending on demand. Pre-orders ship when the run is complete.</p>
         <div class="book-actions">
-          <a href="https://www.instagram.com/heard.addison/" target="_blank" class="btn btn-cyan" style="font-size:0.85rem;padding:0.6rem 1.2rem">Follow Progress ↗</a>
+          <a href="#contact" class="btn btn-cyan" style="font-size:0.85rem;padding:0.6rem 1.2rem">Pre-Order ↓</a>
+          <a href="https://www.instagram.com/heard.addison/" target="_blank" class="btn btn-yellow" style="font-size:0.85rem;padding:0.6rem 1.2rem">Follow Progress ↗</a>
         </div>
       </div>
     </div>
@@ -974,8 +979,8 @@
         <h2 class="section-title">Let's Connect</h2>
       </div>
     </div>
-    <p class="contact-body">Want to <strong>commission art</strong>, collaborate, get notified about <strong>Ex Materia</strong>, or just talk sci-fi and Blerd culture? Send a message — always down to connect with the community.</p>
-    <p class="contact-body">You can also <strong>purchase books directly</strong> through this form — just mention which title you want and I'll be in touch to arrange it.</p>
+    <p class="contact-body">Want to <strong>commission art</strong>, collaborate, or just talk sci-fi and Blerd culture? Send a message — always down to connect with the community.</p>
+    <p class="contact-body">You can also <strong>purchase books directly</strong> through this form — just mention which title you want and I'll be in touch to arrange it. <strong>Ex Materia</strong> is open for <strong>pre-order</strong> ($45): the first print run is limited to 100–150 copies depending on demand, and pre-orders ship when the run is complete.</p>
     <form class="contact-form" action="https://formspree.io/f/xkovvglv" method="POST">
       <input type="text" name="name" class="contact-input" placeholder="Your name" required/>
       <input type="email" name="email" class="contact-input" placeholder="Your email" required/>
