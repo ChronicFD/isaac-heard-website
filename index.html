@@ -487,6 +487,19 @@
   }
   .ks-text span { color: var(--magenta); }
 
+
+  /* ── WALL ART ── */
+  .wallart { padding: 7rem 5rem; background: var(--panel-bg); border-top: 4px solid var(--ink); }
+  .wallart-intro { max-width: 1000px; margin: 0 auto 2.5rem; font-size: 1.05rem; line-height: 1.7; color: var(--ink); }
+  .wall-grid { max-width: 1000px; margin: 0 auto; column-count: 2; column-gap: 1.8rem; }
+  .wall-card { break-inside: avoid; margin: 0 0 1.8rem; background: var(--white); border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); }
+  .wall-card img { display: block; width: 100%; height: auto; border-bottom: 4px solid var(--ink); }
+  .wall-info { padding: 0.9rem 1rem 1.1rem; }
+  .wall-title { font-family: 'Bangers', cursive; font-size: 1.5rem; letter-spacing: 0.06em; color: var(--ink); line-height: 1.1; margin-bottom: 0.7rem; }
+  .wall-note { font-family: 'Share Tech Mono', monospace; font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--magenta); margin-bottom: 0.7rem; }
+  @media (max-width: 900px) { .wallart { padding: 5rem 2rem; } }
+  @media (max-width: 560px) { .wall-grid { column-count: 1; } }
+
   /* ── GALLERY ── */
   .gallery {
     padding: 7rem 5rem;
@@ -509,12 +522,16 @@
     position: relative; overflow: hidden; cursor: none;
     border: 2px solid rgba(255,255,255,0.15);
   }
+  .gallery-grid.tall { grid-template-rows: 260px 260px; }
+  .gallery-grid.seven { grid-template-rows: 260px 260px; }
+  .gallery-grid.seven .gallery-panel:nth-child(4) { grid-column: span 1; background: #fff; }
+  .gallery-grid.seven .gallery-panel:nth-child(7) { background: var(--orange); }
   .gallery-panel:nth-child(1) { grid-column: span 2; background: var(--magenta); }
   .gallery-panel:nth-child(2) { background: var(--violet); }
   .gallery-panel:nth-child(3) { background: var(--cyan-dark); }
   .gallery-panel:nth-child(4) { grid-column: span 2; background: var(--gold-dark); }
   .gallery-panel:nth-child(5) { background: var(--orange); }
-  .gallery-panel:nth-child(6) { background: var(--lime); filter: hue-rotate(20deg); }
+  .gallery-panel:nth-child(6) { background: var(--lime); }
 
   .gallery-panel svg { width: 100%; height: 100%; position: absolute; inset: 0; }
 
@@ -642,7 +659,9 @@
     .books { padding: 5rem 2rem; }
     .books-grid { grid-template-columns: 1fr; }
     .gallery { padding: 5rem 2rem; }
-    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-grid, .gallery-grid.tall, .gallery-grid.seven { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-grid.seven .gallery-panel:nth-child(1) { grid-column: span 2; }
+    .gallery-grid.seven .gallery-panel:nth-child(6), .gallery-grid.seven .gallery-panel:nth-child(7) { grid-column: span 2; }
     .gallery-panel:nth-child(1), .gallery-panel:nth-child(4) { grid-column: span 2; }
     .ks-banner { padding: 2rem; flex-direction: column; text-align: center; }
     footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
@@ -661,6 +680,7 @@
     <li><a href="#about">About</a></li>
     <li><a href="#books">Books</a></li>
     <li><a href="#gallery">Art</a></li>
+    <li><a href="#wallart">Wall Art</a></li>
     <li><a href="#video">Videos</a></li>
     <li><a href="#contact">Contact</a></li>
     <li><a href="https://www.kickstarter.com/projects/18529592/the-abyssal-heavens-0" target="_blank" style="color:var(--gold)">Kickstarter ↗</a></li>
@@ -740,15 +760,15 @@
       <div class="about-panel-inner">
         <div class="stat-row">
           <span class="stat-key">Published Books</span>
-          <span class="stat-val gold">02 Complete</span>
+          <span class="stat-val gold">03 Complete</span>
         </div>
         <div class="stat-row">
-          <span class="stat-key">Now Pre-Ordering</span>
-          <span class="stat-val magenta">Ex Materia</span>
+          <span class="stat-key">In Development</span>
+          <span class="stat-val magenta">Ex Materia Sequel</span>
         </div>
         <div class="stat-row">
-          <span class="stat-key">Universe</span>
-          <span class="stat-val">The Abyssal Heavens</span>
+          <span class="stat-key">Universes</span>
+          <span class="stat-val">Two · Abyssal Heavens + Ex Materia</span>
         </div>
         <div class="stat-row">
           <span class="stat-key">Genre</span>
@@ -781,19 +801,23 @@
     </div>
   </div>
 
+  <p style="max-width:820px;margin:0 auto 2.5rem;padding:0 1.5rem;text-align:center;font-family:'Nunito',sans-serif;font-size:1.05rem;line-height:1.7;">
+    My books live in <strong>two separate universes</strong>. <strong>The Abyssal Heavens</strong> (Books One and Two) is the first. <strong>Ex Materia</strong> is a completely different world with its own characters and story, and its sequel is already in the works.
+  </p>
+
   <div class="books-grid">
     <!-- Book 1 -->
     <div class="book-card reveal">
       <div class="book-cover">
-        <a href="#contact" title="Purchase this book — $45" style="display:block;position:relative;cursor:pointer;height:100%;" onmouseover="this.querySelector('.buy-label').style.opacity=1" onmouseout="this.querySelector('.buy-label').style.opacity=0">
+        <a href="#contact" title="Purchase this book — $45, shipping included" style="display:block;position:relative;cursor:pointer;height:100%;" onmouseover="this.querySelector('.buy-label').style.opacity=1" onmouseout="this.querySelector('.buy-label').style.opacity=0">
           <img src="images/cover-abyssal-heavens.png" alt="The Abyssal Heavens cover" style="width:100%;height:100%;object-fit:cover;display:block;">
-          <div class="buy-label" style="position:absolute;top:50%;left:8px;right:8px;transform:translateY(-50%);background:var(--magenta);color:white;font-family:'Bangers',cursive;font-size:1.2rem;letter-spacing:0.1em;text-align:center;padding:0.6rem;opacity:0;transition:opacity 0.2s;pointer-events:none;">BUY — $45 ↓</div>
+          <div class="buy-label" style="position:absolute;top:50%;left:8px;right:8px;transform:translateY(-50%);background:var(--magenta);color:white;font-family:'Bangers',cursive;font-size:1.2rem;letter-spacing:0.1em;text-align:center;padding:0.6rem;opacity:0;transition:opacity 0.2s;pointer-events:none;">BUY — $45 + FREE SHIPPING ↓</div>
         </a>
       </div>
       <div class="book-info">
-        <p class="book-series">// Book One · The Abyssal Heavens Series</p>
+        <p class="book-series">// Universe One · The Abyssal Heavens · Book 1</p>
         <h3 class="book-title">The Abyssal Heavens</h3>
-        <p style="font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:0.05em;color:var(--magenta);margin:0.25rem 0 0.5rem;">$45</p>
+        <p style="font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:0.05em;color:var(--magenta);margin:0.25rem 0 0.5rem;">$45 <span style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:0.05em;color:#666;">· SHIPPING INCLUDED</span></p>
         <p class="book-desc">Two young women must work together to save their respective worlds while being hunted by a zealot. A YA sci-fi journey across dimensions, rendered in expressive ink art.</p>
         <div class="book-actions">
           <a href="https://www.kickstarter.com/projects/18529592/the-abyssal-heavens-0" target="_blank" class="btn btn-magenta" style="font-size:0.85rem;padding:0.6rem 1.2rem">View Campaign ↗</a>
@@ -804,15 +828,15 @@
     <!-- Book 2 -->
     <div class="book-card reveal">
       <div class="book-cover">
-        <a href="#contact" title="Purchase this book — $45" style="display:block;position:relative;cursor:pointer;height:100%;" onmouseover="this.querySelector('.buy-label').style.opacity=1" onmouseout="this.querySelector('.buy-label').style.opacity=0">
+        <a href="#contact" title="Purchase this book — $45, shipping included" style="display:block;position:relative;cursor:pointer;height:100%;" onmouseover="this.querySelector('.buy-label').style.opacity=1" onmouseout="this.querySelector('.buy-label').style.opacity=0">
           <img src="images/cover-war-for-two-worlds.png" alt="The Abyssal Heavens: War for Two Worlds cover" style="width:100%;height:100%;object-fit:cover;display:block;">
-          <div class="buy-label" style="position:absolute;top:50%;left:8px;right:8px;transform:translateY(-50%);background:var(--violet);color:white;font-family:'Bangers',cursive;font-size:1.2rem;letter-spacing:0.1em;text-align:center;padding:0.6rem;opacity:0;transition:opacity 0.2s;pointer-events:none;">BUY — $45 ↓</div>
+          <div class="buy-label" style="position:absolute;top:50%;left:8px;right:8px;transform:translateY(-50%);background:var(--violet);color:white;font-family:'Bangers',cursive;font-size:1.2rem;letter-spacing:0.1em;text-align:center;padding:0.6rem;opacity:0;transition:opacity 0.2s;pointer-events:none;">BUY — $45 + FREE SHIPPING ↓</div>
         </a>
       </div>
       <div class="book-info">
-        <p class="book-series">// Book Two · The Abyssal Heavens Series</p>
+        <p class="book-series">// Universe One · The Abyssal Heavens · Book 2</p>
         <h3 class="book-title">The War for Two Worlds</h3>
-        <p style="font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:0.05em;color:var(--violet);margin:0.25rem 0 0.5rem;">$45</p>
+        <p style="font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:0.05em;color:var(--violet);margin:0.25rem 0 0.5rem;">$45 <span style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:0.05em;color:#666;">· SHIPPING INCLUDED</span></p>
         <p class="book-desc">In this sequel, the heroes' societies meltdown, bringing a new world order. The stakes rise as two worlds collide and nothing — no alliance, no boundary — will hold.</p>
         <div class="book-actions">
           <a href="https://www.kickstarter.com/projects/thewarfortwoworlds/the-abyssal-heavens-the-war-for-two-worlds/creator" target="_blank" class="btn btn-yellow" style="font-size:0.85rem;padding:0.6rem 1.2rem">View Campaign ↗</a>
@@ -820,22 +844,24 @@
       </div>
     </div>
 
-    <!-- Book 3 - Pre-Order -->
+    <!-- Book 3 - Ex Materia -->
     <div class="book-card reveal">
       <div class="book-cover">
-        <div class="ribbon">Pre-Order</div>
-        <a href="#contact" title="Pre-order Ex Materia — $45" style="display:block;position:relative;cursor:pointer;height:100%;" onmouseover="this.querySelector('.buy-label').style.opacity=1" onmouseout="this.querySelector('.buy-label').style.opacity=0">
+        <div class="ribbon">Now Available</div>
+        <a href="#contact" title="Order Ex Materia direct — $45, shipping included" style="display:block;position:relative;cursor:pointer;height:100%;" onmouseover="this.querySelector('.buy-label').style.opacity=1" onmouseout="this.querySelector('.buy-label').style.opacity=0">
           <img src="images/cover-ex-materia.png" alt="Ex Materia cover" style="width:100%;height:100%;object-fit:cover;display:block;">
-          <div class="buy-label" style="position:absolute;top:50%;left:8px;right:8px;transform:translateY(-50%);background:var(--cyan-dark);color:white;font-family:'Bangers',cursive;font-size:1.2rem;letter-spacing:0.1em;text-align:center;padding:0.6rem;opacity:0;transition:opacity 0.2s;pointer-events:none;">PRE-ORDER — $45 ↓</div>
+          <div class="buy-label" style="position:absolute;top:50%;left:8px;right:8px;transform:translateY(-50%);background:var(--cyan-dark);color:white;font-family:'Bangers',cursive;font-size:1.2rem;letter-spacing:0.1em;text-align:center;padding:0.6rem;opacity:0;transition:opacity 0.2s;pointer-events:none;">BUY — $45 + FREE SHIPPING ↓</div>
         </a>
       </div>
       <div class="book-info">
-        <p class="book-series">// Separate Universe · Pre-Orders Open</p>
+        <p class="book-series">// Universe Two · Ex Materia · Book 1</p>
         <h3 class="book-title">Ex Materia</h3>
-        <p style="font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:0.05em;color:var(--cyan-dark);margin:0.25rem 0 0.5rem;">$45 <span style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:0.05em;color:#666;">· PRE-ORDER</span></p>
-        <p class="book-desc">A brand new narrative art book set in its own distinct universe — separate from the Abyssal Heavens. The first print run is limited to 100–150 copies, depending on demand. Pre-orders ship when the run is complete.</p>
+        <p style="font-family:'Bangers',cursive;font-size:1.8rem;letter-spacing:0.05em;color:var(--cyan-dark);margin:0.25rem 0 0.5rem;">$45 <span style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;letter-spacing:0.05em;color:#666;">· SHIPPING INCLUDED</span></p>
+        <p style="font-family:'Share Tech Mono',monospace;font-size:0.8rem;color:#555;margin:-0.3rem 0 0.6rem;">Order direct from me, or on BookBaby: $52.08 + shipping &amp; taxes</p>
+        <p class="book-desc">A narrative art book set in its own universe, completely separate from the Abyssal Heavens. The first print run is limited to 100–150 copies, depending on demand. I'll sign the first 25 copies sold, on request. The sequel is already in development.</p>
         <div class="book-actions">
-          <a href="#contact" class="btn btn-cyan" style="font-size:0.85rem;padding:0.6rem 1.2rem">Pre-Order ↓</a>
+          <a href="#contact" class="btn btn-cyan" style="font-size:0.85rem;padding:0.6rem 1.2rem">Order Direct — $45 ↓</a>
+          <a href="https://store.bookbaby.com/book/ex-materia" target="_blank" rel="noopener" class="btn btn-magenta" style="font-size:0.85rem;padding:0.6rem 1.2rem">Order on BookBaby ↗</a>
           <a href="https://www.instagram.com/heard.addison/" target="_blank" class="btn btn-yellow" style="font-size:0.85rem;padding:0.6rem 1.2rem">Follow Progress ↗</a>
         </div>
       </div>
@@ -920,10 +946,11 @@
     <div class="section-num">03</div>
     <div class="section-title-wrap">
       <p class="section-eyebrow">Ink Art Gallery</p>
-      <h2 class="section-title">The Visual Universe</h2>
+      <h2 class="section-title">Art From Both Universes</h2>
     </div>
   </div>
 
+  <div style="max-width:1200px;margin:0 auto 1rem;padding:0 4px;font-family:'Share Tech Mono',monospace;letter-spacing:0.12em;font-size:0.95rem;color:var(--cyan);">// UNIVERSE TWO · EX MATERIA</div>
   <div class="gallery-grid reveal">
     <!-- Panel 1 - wide -->
     <div class="gallery-panel">
@@ -967,24 +994,147 @@
       <div class="gallery-overlay"><span class="gallery-overlay-text">Chapter 15: Crater — Ex Materia</span></div>
     </div>
   </div>
+
+  <div style="max-width:1200px;margin:3.5rem auto 1rem;padding:0 4px;font-family:'Share Tech Mono',monospace;letter-spacing:0.12em;font-size:0.95rem;color:var(--cyan);">// UNIVERSE ONE · THE ABYSSAL HEAVENS</div>
+  <div style="max-width:1200px;margin:0 auto 0.75rem;padding:0 4px;font-family:'Share Tech Mono',monospace;letter-spacing:0.1em;font-size:0.85rem;color:var(--gold);">BOOK TWO · THE WAR FOR TWO WORLDS</div>
+  <div class="gallery-grid seven reveal">
+    <div class="gallery-panel">
+      <div class="panel-num">// 001</div>
+      <img src="images/ah2-old-cannon.jpg" alt="Old Cannon" style="width:100%;height:100%;object-fit:cover;object-position:center 100%;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Old Cannon — The Abyssal Heavens, Book 2</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 002</div>
+      <img src="images/ah2-nephythys.jpg" alt="Nephythys" style="width:100%;height:100%;object-fit:cover;object-position:35% 40%;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Nephythys — The Abyssal Heavens, Book 2</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 003</div>
+      <img src="images/ah2-oya-ti-rooftop.jpg" alt="Oya-ti Rooftop" style="width:100%;height:100%;object-fit:cover;object-position:60% 50%;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Oya-ti Rooftop — The Abyssal Heavens, Book 2</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 004</div>
+      <img src="images/ah2-reunion-hug.jpg" alt="Reunion Hug" style="width:100%;height:100%;object-fit:cover;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Reunion Hug — The Abyssal Heavens, Book 2</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 005</div>
+      <img src="images/ah2-shy-desert-crossing.jpg" alt="Shy: Desert Crossing" style="width:100%;height:100%;object-fit:cover;object-position:65% 50%;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Shy: Desert Crossing — The Abyssal Heavens, Book 2</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 006</div>
+      <img src="images/ah2-swarm-fang-over-shy.jpg" alt="Swarm Fang Over Shy" style="width:100%;height:100%;object-fit:cover;object-position:center 42%;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Swarm Fang Over Shy — The Abyssal Heavens, Book 2</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 007</div>
+      <img src="images/ah2-three-women-halo-mandala.jpg" alt="Three Women, Halo Mandala" style="width:100%;height:100%;object-fit:cover;object-position:center 45%;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Three Women, Halo Mandala — The Abyssal Heavens, Book 2</span></div>
+    </div>
+  </div>
+
+  <div style="max-width:1200px;margin:2.5rem auto 0.75rem;padding:0 4px;font-family:'Share Tech Mono',monospace;letter-spacing:0.1em;font-size:0.85rem;color:var(--gold);">BOOK ONE · THE ABYSSAL HEAVENS</div>
+  <div class="gallery-grid tall reveal">
+    <div class="gallery-panel">
+      <div class="panel-num">// 001</div>
+      <img src="images/ah-charons-cross.png" alt="Charon's Cross" style="width:100%;height:100%;object-fit:cover;object-position:center 100%;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Charon's Cross — The Abyssal Heavens, Book 1</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 002</div>
+      <img src="images/ah-shyaak-ti-intro.png" alt="Shyaak-ti Intro" style="width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Shyaak-ti Intro — The Abyssal Heavens, Book 1</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 003</div>
+      <img src="images/ah-world-ship-chapel.png" alt="World Ship Chapel" style="width:100%;height:100%;object-fit:contain;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">World Ship Chapel — The Abyssal Heavens, Book 1</span></div>
+    </div>
+    <div class="gallery-panel" style="grid-column: span 2;">
+      <div class="panel-num">// 004</div>
+      <img src="images/ah-charons-cross-ruin.png" alt="Charon's Cross: Ruin" style="width:100%;height:100%;object-fit:cover;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Charon's Cross: Ruin — The Abyssal Heavens, Book 1</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 005</div>
+      <img src="images/ah-shy-and-the-machine.png" alt="Shy and the Machine" style="width:100%;height:100%;object-fit:cover;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Shy and the Machine — The Abyssal Heavens, Book 1</span></div>
+    </div>
+    <div class="gallery-panel">
+      <div class="panel-num">// 006</div>
+      <img src="images/ah-beach-meditation.png" alt="Beach Meditation" style="width:100%;height:100%;object-fit:cover;display:block;min-height:220px;">
+      <div class="gallery-overlay"><span class="gallery-overlay-text">Beach Meditation — The Abyssal Heavens, Book 1</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WALL ART -->
+<section class="wallart" id="wallart">
+  <div class="section-header reveal">
+    <div class="section-num">04</div>
+    <div class="section-title-wrap">
+      <p class="section-eyebrow">Large-Format Art</p>
+      <h2 class="section-title">Wall Art</h2>
+    </div>
+  </div>
+  <p class="wallart-intro reveal">Bold, large-scale pieces made to hang in homes and galleries. Each one is available for purchase. Pricing and sizing vary by piece, so hit <strong>Inquire About This Piece</strong> and send me a message through the contact form.</p>
+  <div class="wall-grid reveal">
+    <div class="wall-card">
+      <img src="images/wall-american-resentment.jpg" alt="American Resentment Mobius — large wall art by Addison Heard">
+      <div class="wall-info">
+        <div class="wall-title">American Resentment Mobius</div>
+        <a href="#contact" class="btn btn-magenta" data-piece="American Resentment Mobius" style="font-size:0.85rem;padding:0.6rem 1.2rem">Inquire About This Piece ↓</a>
+      </div>
+    </div>
+    <div class="wall-card">
+      <img src="images/wall-urel-descends.jpg" alt="Urel Descends — large wall art by Addison Heard">
+      <div class="wall-info">
+        <div class="wall-title">Urel Descends</div>
+        <a href="#contact" class="btn btn-magenta" data-piece="Urel Descends" style="font-size:0.85rem;padding:0.6rem 1.2rem">Inquire About This Piece ↓</a>
+      </div>
+    </div>
+    <div class="wall-card">
+      <img src="images/wall-shattered-sensuality.jpg" alt="Shattered Sensuality — large wall art by Addison Heard">
+      <div class="wall-info">
+        <div class="wall-title">Shattered Sensuality</div>
+        <a href="#contact" class="btn btn-magenta" data-piece="Shattered Sensuality" style="font-size:0.85rem;padding:0.6rem 1.2rem">Inquire About This Piece ↓</a>
+      </div>
+    </div>
+    <div class="wall-card">
+      <img src="images/wall-brahma-intro.jpg" alt="Brahma — large wall art by Addison Heard">
+      <div class="wall-info">
+        <div class="wall-title">Brahma</div>
+        <a href="#contact" class="btn btn-magenta" data-piece="Brahma" style="font-size:0.85rem;padding:0.6rem 1.2rem">Inquire About This Piece ↓</a>
+      </div>
+    </div>
+    <div class="wall-card">
+      <img src="images/wall-of-protection.jpg" alt="Wall of Protection — large wall art by Addison Heard">
+      <div class="wall-info">
+        <div class="wall-title">Wall of Protection</div>
+        <a href="#contact" class="btn btn-magenta" data-piece="Wall of Protection" style="font-size:0.85rem;padding:0.6rem 1.2rem">Inquire About This Piece ↓</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- CONTACT -->
 <section class="contact" id="contact">
   <div class="contact-left reveal">
     <div class="section-header">
-      <div class="section-num">04</div>
+      <div class="section-num">05</div>
       <div class="section-title-wrap">
         <p class="section-eyebrow">Get in Touch</p>
         <h2 class="section-title">Let's Connect</h2>
       </div>
     </div>
     <p class="contact-body">Want to <strong>commission art</strong>, collaborate, or just talk sci-fi and Blerd culture? Send a message — always down to connect with the community.</p>
-    <p class="contact-body">You can also <strong>purchase books directly</strong> through this form — just mention which title you want and I'll be in touch to arrange it. <strong>Ex Materia</strong> is open for <strong>pre-order</strong> ($45): the first print run is limited to 100–150 copies depending on demand, and pre-orders ship when the run is complete.</p>
+    <p class="contact-body">You can also <strong>purchase books directly</strong> through this form ($45 each, shipping included) — just mention which title you want and I'll be in touch to arrange it. <strong>Ex Materia</strong> is available direct from me for <strong>$45 with shipping included</strong> (the first print run is limited to 100–150 copies, and I'll sign the first 25 sold if you ask — just mention it in your message), or through the <a href="https://store.bookbaby.com/book/ex-materia" target="_blank" rel="noopener" style="color:var(--magenta);font-weight:700;">BookBaby bookstore</a> for $52.08 plus shipping and taxes.</p>
     <form class="contact-form" action="https://formspree.io/f/xkovvglv" method="POST">
       <input type="text" name="name" class="contact-input" placeholder="Your name" required/>
       <input type="email" name="email" class="contact-input" placeholder="Your email" required/>
-      <textarea name="message" class="contact-input" placeholder="Your message…" required></textarea>
+      <textarea id="msg" name="message" class="contact-input" placeholder="Your message…" required></textarea>
       <button type="submit" class="btn btn-magenta" style="align-self:flex-start">Send It ↗</button>
     </form>
   </div>
@@ -997,6 +1147,13 @@
         <div>
           <div class="contact-link-label">Instagram</div>
           <a href="https://www.instagram.com/heard.addison/" target="_blank" class="contact-link-val">@heard.addison</a>
+        </div>
+      </div>
+      <div class="contact-link-row">
+        <div class="contact-link-icon">📖</div>
+        <div>
+          <div class="contact-link-label">Order Ex Materia — BookBaby</div>
+          <a href="https://store.bookbaby.com/book/ex-materia" target="_blank" rel="noopener" class="contact-link-val">store.bookbaby.com ↗</a>
         </div>
       </div>
       <div class="contact-link-row">
@@ -1056,6 +1213,13 @@
       cursor.style.background = '#e8185a';
     });
   });
+
+
+  // Wall art: prefill the contact message with the piece name
+  document.querySelectorAll('[data-piece]').forEach(b => b.addEventListener('click', () => {
+    const m = document.getElementById('msg');
+    if (m) m.value = 'Hi Addison, I\'m interested in the wall art piece "' + b.dataset.piece + '". Could you send me pricing and size options?';
+  }));
 
   // Scroll reveal
   const observer = new IntersectionObserver(entries => {
